@@ -13,6 +13,12 @@ import Blog from '@/components/sections/Blog'
 import PhotoGallery from '@/components/sections/PhotoGallery'
 import { siteConfig, template } from '@/lib/site-config'
 import SectionDivider from '@/components/ui/SectionDivider'
+import ProcessSection from '@/components/sections/Process'
+import ProblemSection from '@/components/sections/Problem'
+import SolutionSection from '@/components/sections/Solution'
+import BenefitsSection from '@/components/sections/Benefits'
+import OfferSection from '@/components/sections/Offer'
+import DisclaimerModal from '@/components/sections/Disclaimer'
 
 export default async function Home() {
   let posts = []
@@ -28,20 +34,16 @@ export default async function Home() {
 
   return (
     <>
+      <DisclaimerModal/>
       <Navbar />
       <Hero />
-      <Services />
-      {/* <About /> */}
-      <PhotoGallery/> 
-      {siteConfig.features.blog && (
-        <Blog 
-          posts={posts} 
-        />
-      )}
+      <ProblemSection />
+      <SolutionSection />
+      <BenefitsSection />
       <Testimonials />
-      <FAQ />
+      <ProcessSection/>
+      <OfferSection />
       <CTA />
-      <Contact />
       <Footer />
       <WhatsAppButton />
     </>

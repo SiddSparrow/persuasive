@@ -1,236 +1,141 @@
 'use client'
 
 import { useState, useEffect } from 'react'
-import { Menu, X } from 'lucide-react'
-import Container from '@/components/ui/Container'
-import { siteConfig, template } from '@/lib/site-config'
-import Image from 'next/image'
-import { motion, AnimatePresence } from 'framer-motion'
-import Button from '../ui/Button'
-import { useProcessTitle, useHandleWhatsAppClick } from '@/hooks/templateFunctions'
+import Link from 'next/link'
+import { Menu, X, Zap, Shield, TrendingUp } from 'lucide-react'
 
-// ========== TIPOS ==========
-type NavbarStyle = 'solid' | 'transparent' | 'glass' | 'gradient'
-type BlurLevel = 'none' | 'sm' | 'md' | 'lg'
-type ShadowLevel = 'none' | 'sm' | 'md' | 'lg'
+export default function NavbarPersuasive() {
+  const [isMenuOpen, setIsMenuOpen] = useState(false)
+  const [isScrolled, setIsScrolled] = useState(false)
 
-// ========== CONFIGURAÇÕES DE ESTILO DA NAVBAR ==========
-const NAVBAR_CONFIG = {
-  // Estilo principal: 'solid' | 'transparent' | 'glass' | 'gradient'
-  style: 'transparent' as NavbarStyle, // MUDE AQUI!
-
-  // Blur (apenas para 'transparent' e 'glass'): 'none' | 'sm' | 'md' | 'lg'
-  blur: 'md' as BlurLevel,
-
-  // Opacidade do fundo (0-100)
-  opacity: 90,
-
-  // Sombra: 'none' | 'sm' | 'md' | 'lg'
-  shadow: 'md' as ShadowLevel,
-
-  // Borda inferior
-  bottomBorder: true,
-
-  // Animação ao fazer scroll
-  shrinkOnScroll: true, // Reduz altura ao rolar
-
-  // Adicionar backdrop quando scroll > 0
-  changeOnScroll: true
-}
-// ======================================================
-
-export default function Navbar() {
-  const [isOpen, setIsOpen] = useState(false)
-  const [scrolled, setScrolled] = useState(false)
-
-  const menuItems = [
-    { label: 'Início', href: '#home' },
-    { label: 'Sobre', href: '#about' },
-    { label: 'Serviços', href: '#services' },
-    { label: 'Depoimentos', href: '#testimonials' },
-    { label: 'Contato', href: '#contact' },
-  ]
-
-  if (siteConfig.features.blog) {
-    menuItems.splice(3, 0, { label: 'Blog', href: '#blog' })
-  }
-
-  const logo = siteConfig.logo !== ''
-
-  // Detecta scroll
   useEffect(() => {
     const handleScroll = () => {
-      setScrolled(window.scrollY > 20)
+      setIsScrolled(window.scrollY > 50)
     }
     window.addEventListener('scroll', handleScroll)
     return () => window.removeEventListener('scroll', handleScroll)
   }, [])
 
-  // Estilos baseados na configuração
-  const getNavbarStyles = () => {
-    const isScrolledAndChangeable = scrolled && NAVBAR_CONFIG.changeOnScroll
-    const activeStyle = isScrolledAndChangeable ? 'glass' : NAVBAR_CONFIG.style
-
-    let styles: React.CSSProperties = {}
-    styles.position = 'fixed'
-    styles.width = '100%'
-    switch (activeStyle) {
-      case 'solid':
-        styles.backgroundColor = siteConfig.colors.navbar
-        break
-
-      case 'transparent':
-        styles.backgroundColor = `rgba(255, 255, 255, ${NAVBAR_CONFIG.opacity / 100})`
-        if (NAVBAR_CONFIG.blur !== 'none') {
-          styles.backdropFilter = `blur(${getBlurValue()})`
-          styles.WebkitBackdropFilter = `blur(${getBlurValue()})`
-        }
-        break
-
-      case 'glass':
-        styles.backgroundColor = `rgba(255, 255, 255, ${Math.min(NAVBAR_CONFIG.opacity, 70) / 100})`
-        styles.backdropFilter = `blur(${getBlurValue()}) saturate(180%)`
-        styles.WebkitBackdropFilter = `blur(${getBlurValue()}) saturate(180%)`
-        break
-
-      case 'gradient':
-        styles.background = `linear-gradient(135deg, ${siteConfig.colors.navbar} 0%, ${siteConfig.colors.primary}20 100%)`
-        break
-    }
-    styles.backgroundColor = "none"
-    return styles
-  }
-
-  const getBlurValue = () => {
-    const blurMap: Record<BlurLevel, string> = {
-      none: '0px',
-      sm: '4px',
-      md: '12px',
-      lg: '24px'
-    }
-    return blurMap[NAVBAR_CONFIG.blur]
-  }
-
-  const getShadowClass = () => {
-    const shadowMap: Record<ShadowLevel, string> = {
-      none: '',
-      sm: 'shadow-sm',
-      md: 'shadow-md',
-      lg: 'shadow-lg'
-    }
-    return shadowMap[NAVBAR_CONFIG.shadow]
-  }
-
-  const navbarHeight = NAVBAR_CONFIG.shrinkOnScroll && scrolled ? 'h-14' : 'h-16'
+  const navLinks = [
+    { label: 'Como Funciona', href: '#processo' },
+    { label: 'Benefícios', href: '#beneficios' },
+    { label: 'Depoimentos', href: '#depoimentos' },
+    { label: 'Preços', href: '#oferta' },
+  ]
 
   return (
-    <nav
-      className={`sticky top-0 z-50 transition-all duration-300 ${getShadowClass()} ${NAVBAR_CONFIG.bottomBorder ? 'border-b border-gray-200/20' : ''}`}
-      style={getNavbarStyles()}
-    >
-      <Container>
-        <div className={`flex justify-between items-center ${navbarHeight} transition-all duration-300`}>
-          {/* Logo */}
-          {logo && (
-            <motion.div
-              initial={{ opacity: 0, x: -20 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.3 }}
-            >
-              <Image
-                src={siteConfig.logo}
-                alt="Logo"
-                width={180}
-                height={100}
-                className={`transition-all duration-300 ${NAVBAR_CONFIG.shrinkOnScroll && scrolled ? 'scale-90' : 'scale-100'}`}
-                priority
-              />
-            </motion.div>
-          )}
+    <>
+      {/* Top Bar com Social Proof */}
+      <div className="bg-gradient-to-r from-green-600 to-emerald-600 text-white py-2 text-center text-sm font-medium">
+        <div className="container mx-auto px-6 flex items-center justify-center gap-2 flex-wrap">
+          <Zap className="w-4 h-4" fill="currentColor" />
+          <span>🔥 <strong>5.287 empresas</strong> já estão gerando leads no piloto automático</span>
+        </div>
+      </div>
 
-          {/* Desktop Menu */}
-          <div className="hidden md:flex space-x-16">
-            {menuItems.map((item, index) => (
-              <motion.a
-                key={item.href}
-                href={item.href}
-                className="text-gray-700 transition-all duration-200 relative group"
-                style={{ color: siteConfig.colors.accent }}
-                initial={{ opacity: 0, y: -10 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.3, delay: index * 0.05 }}
-                onMouseEnter={(e) => {
-                  e.currentTarget.style.color = siteConfig.colors.primary
-                }}
-                onMouseLeave={(e) => {
-                  e.currentTarget.style.color = siteConfig.colors.accent
-                }}
+      {/* Main Navbar */}
+      <nav
+        className={`sticky top-0 z-50 transition-all duration-300 ${
+          isScrolled
+            ? 'bg-white shadow-lg py-3'
+            : 'bg-white/95 backdrop-blur-md py-4'
+        }`}
+      >
+        <div className="container mx-auto px-6 lg:px-12">
+          <div className="flex items-center justify-between">
+            
+            {/* Logo */}
+            <Link href="/" className="flex items-center gap-3 group">
+              <div className="w-10 h-10 bg-gradient-to-br from-blue-600 to-purple-600 rounded-lg flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform">
+                <TrendingUp className="w-6 h-6 text-white" strokeWidth={3} />
+              </div>
+              <div className="flex flex-col">
+                <span className="text-xl font-bold text-gray-900 leading-none">
+                  LeadGen Pro
+                </span>
+                <span className="text-xs text-gray-500 font-medium">
+                  Sistema de Leads 3.0
+                </span>
+              </div>
+            </Link>
+
+            {/* Desktop Navigation */}
+            <div className="hidden lg:flex items-center gap-8">
+              {navLinks.map((link) => (
+                <Link
+                  key={link.label}
+                  href={link.href}
+                  className="text-gray-700 hover:text-blue-600 font-medium transition-colors relative group"
+                >
+                  {link.label}
+                  <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-blue-600 transition-all group-hover:w-full"></span>
+                </Link>
+              ))}
+            </div>
+
+            {/* CTA Button Desktop */}
+            <div className="hidden lg:flex items-center gap-4">
+              {/* Trust Badge */}
+              <div className="flex items-center gap-2 text-sm text-gray-600">
+                <Shield className="w-4 h-4 text-green-600" />
+                <span className="font-medium">Garantia 30 dias</span>
+              </div>
+
+              {/* CTA */}
+              <Link
+                href="#oferta"
+                className="px-8 py-3 bg-gradient-to-r from-green-500 to-emerald-600 text-white font-bold rounded-full hover:shadow-xl transition-all hover:scale-105 animate-pulse"
               >
-                {item.label}
-                <span
-                  className="absolute bottom-0 left-0 w-0 h-0.5 transition-all duration-300 group-hover:w-full"
-                  style={{ backgroundColor: siteConfig.colors.primary }}
-                />
-              </motion.a>
-            ))}
-            <div className="flex flex-col sm:flex-row gap-4"></div>
+                Começar Agora →
+              </Link>
+            </div>
 
+            {/* Mobile Menu Button */}
+            <button
+              onClick={() => setIsMenuOpen(!isMenuOpen)}
+              className="lg:hidden text-gray-900 p-2"
+              aria-label="Toggle menu"
+            >
+              {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
+            </button>
           </div>
 
-          <button
-            className="md:hidden transition-transform duration-200 hover:scale-110"
-            onClick={() => setIsOpen(!isOpen)}
-            aria-label="Toggle menu"
-            style={{ color: siteConfig.colors.accent }}
-          >
-            {isOpen ? <X size={24} /> : <Menu size={24} />}
-          </button>
-        </div>
-
-        {/* Mobile Menu */}
-        <AnimatePresence>
-          {isOpen && (
-            <motion.div
-              initial={{ opacity: 0, height: 0 }}
-              animate={{ opacity: 1, height: 'auto' }}
-              exit={{ opacity: 0, height: 0 }}
-              transition={{
-                duration: 0.3,
-                ease: [0.4, 0, 0.2, 1]
-              }}
-              className="md:hidden overflow-hidden"
-            >
-              <div className="py-4 space-y-2">
-                {menuItems.map((item, index) => (
-                  <motion.a
-                    key={item.href}
-                    href={item.href}
-                    className="block text-gray-700 py-2 px-4 rounded-lg hover:bg-gray-50/50 transition-all duration-200"
-                    style={{ color: siteConfig.colors.accent }}
-                    onClick={() => setIsOpen(false)}
-                    initial={{ opacity: 0, x: -20, scale: 0.95 }}
-                    animate={{ opacity: 1, x: 0, scale: 1 }}
-                    exit={{ opacity: 0, x: -20 }}
-                    transition={{
-                      duration: 0.2,
-                      delay: index * 0.05,
-                      ease: 'easeOut'
-                    }}
-                    onMouseEnter={(e) => {
-                      e.currentTarget.style.color = siteConfig.colors.primary
-                    }}
-                    onMouseLeave={(e) => {
-                      e.currentTarget.style.color = siteConfig.colors.accent
-                    }}
+          {/* Mobile Menu */}
+          {isMenuOpen && (
+            <div className="lg:hidden absolute top-full left-0 right-0 bg-white shadow-xl border-t">
+              <div className="container mx-auto px-6 py-6">
+                <div className="flex flex-col gap-4">
+                  {navLinks.map((link) => (
+                    <Link
+                      key={link.label}
+                      href={link.href}
+                      onClick={() => setIsMenuOpen(false)}
+                      className="text-gray-700 hover:text-blue-600 font-medium py-2 border-b border-gray-100 transition-colors"
+                    >
+                      {link.label}
+                    </Link>
+                  ))}
+                  
+                  {/* Mobile CTA */}
+                  <Link
+                    href="#oferta"
+                    onClick={() => setIsMenuOpen(false)}
+                    className="mt-4 px-8 py-4 bg-gradient-to-r from-green-500 to-emerald-600 text-white font-bold rounded-full text-center hover:shadow-xl transition-all"
                   >
-                    {item.label}
-                  </motion.a>
-                ))}
+                    Começar Agora →
+                  </Link>
+
+                  {/* Trust Line */}
+                  <div className="flex items-center justify-center gap-2 text-sm text-gray-600 pt-2">
+                    <Shield className="w-4 h-4 text-green-600" />
+                    <span>Garantia de 30 dias</span>
+                  </div>
+                </div>
               </div>
-            </motion.div>
+            </div>
           )}
-        </AnimatePresence>
-      </Container>
-    </nav>
+        </div>
+      </nav>
+    </>
   )
 }

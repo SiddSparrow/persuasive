@@ -2,7 +2,7 @@ import { TemplateConfig } from '@/types/templates'
 
 export const arquitetoTemplate: TemplateConfig = {
   name: 'Visual Design Arquitetura',
-  logo: '/images/logo.png', // Adicionei logo para consistência
+  logo: '', // Adicionei logo para consistência
   type: 'arquiteto',
   colors: {
     navbar: 'transparent',

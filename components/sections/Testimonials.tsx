@@ -1,181 +1,109 @@
 'use client'
 
-import { useState, useEffect, useRef } from 'react'
-import Container from '@/components/ui/Container'
-import { Quote, ChevronLeft, ChevronRight } from 'lucide-react'
-import { motion, AnimatePresence } from 'framer-motion'
-import { template, siteConfig } from '@/lib/site-config'
+import { useState } from 'react'
+import Image from 'next/image'
+import { Quote, Star, ChevronLeft, ChevronRight } from 'lucide-react'
 
-export default function Testimonials() {
-    const [currentIndex, setCurrentIndex] = useState(0)
-    const [direction, setDirection] = useState(0)
-    const timerRef = useRef<NodeJS.Timeout | null>(null)
+export default function TestimonialsPersuasive() {
+  const [currentSlide, setCurrentSlide] = useState(0)
 
-    const testimonials = template.testimonials.testimonials
+  const testimonials = [
+    {
+      name: 'Carlos Silva',
+      role: 'CEO, TechStart',
+      image: '',
+      rating: 5,
+      text: 'Em apenas 2 meses, nossos leads aumentaram 320%. O ROI foi absurdo. Melhor investimento que já fiz no meu negócio.',
+      result: '+320% leads em 60 dias'
+    },
+    {
+      name: 'Ana Costa',
+      role: 'Diretora de Marketing, GrowthCo',
+      image: '',
+      rating: 5,
+      text: 'Reduzimos nosso CAC em 60% e dobramos a taxa de conversão. O sistema se pagou em menos de 3 semanas.',
+      result: '-60% CAC | +100% conversão'
+    },
+    // Mais depoimentos...
+  ]
 
-    const autoPlay = true
-    const autoPlayInterval = 4000
+  return (
+    <section className="py-24 bg-white">
+      <div className="container mx-auto px-6 lg:px-12">
+        
+        {/* Header */}
+        <div className="text-center mb-16">
+          <p className="text-blue-600 font-semibold text-sm uppercase tracking-wider mb-4">
+            Resultados Reais
+          </p>
+          <h2 className="text-4xl lg:text-5xl font-bold text-gray-900 mb-6">
+            Mais de 5.000 Empresas
+            <span className="block text-blue-600">Já Transformaram Seus Resultados</span>
+          </h2>
+          
+          {/* Ratings */}
+          <div className="flex items-center justify-center gap-2 mt-8">
+            <div className="flex">
+              {[1,2,3,4,5].map(i => (
+                <Star key={i} className="w-6 h-6 text-yellow-400" fill="currentColor" />
+              ))}
+            </div>
+            <span className="text-gray-600 font-medium">4.9/5 baseado em 1.247 avaliações</span>
+          </div>
+        </div>
 
-    const nextSlide = () => {
-        setDirection(1)
-        setCurrentIndex((prev) => (prev + 1) % testimonials.length)
-    }
+        {/* Testimonial Slider */}
+        <div className="max-w-4xl mx-auto relative">
+          <div className="bg-gradient-to-br from-blue-50 to-purple-50 rounded-3xl p-12 shadow-xl">
+            
+            {/* Quote Icon */}
+            <Quote className="w-16 h-16 text-blue-600/20 mb-6" />
 
-    const prevSlide = () => {
-        setDirection(-1)
-        setCurrentIndex((prev) => (prev - 1 + testimonials.length) % testimonials.length)
-    }
+            {/* Content */}
+            <div className="space-y-6">
+              <p className="text-2xl text-gray-700 leading-relaxed italic">
+                "{testimonials[currentSlide].text}"
+              </p>
 
-    const goToSlide = (index: number) => {
-        setDirection(index > currentIndex ? 1 : -1)
-        setCurrentIndex(index)
-    }
+              {/* Result Badge */}
+              <div className="inline-block bg-green-100 text-green-800 px-6 py-2 rounded-full font-bold">
+                {testimonials[currentSlide].result}
+              </div>
 
-    useEffect(() => {
-        if (!autoPlay) return
-
-        timerRef.current = setInterval(() => {
-            nextSlide()
-        }, autoPlayInterval)
-
-        return () => {
-            if (timerRef.current) clearInterval(timerRef.current)
-        }
-    }, [autoPlay, autoPlayInterval, currentIndex])
-
-    const handleMouseEnter = () => {
-        if (timerRef.current) clearInterval(timerRef.current)
-    }
-
-    const handleMouseLeave = () => {
-        if (autoPlay) {
-            timerRef.current = setInterval(nextSlide, autoPlayInterval)
-        }
-    }
-
-    const slideVariants = {
-        enter: (direction: number) => ({
-            x: direction > 0 ? 300 : -300,
-            opacity: 0
-        }),
-        center: {
-            x: 0,
-            opacity: 1
-        },
-        exit: (direction: number) => ({
-            x: direction < 0 ? 300 : -300,
-            opacity: 0
-        })
-    }
-
-    return (
-        <section
-            id="testimonials"
-            className="py-20"
-            style={{ backgroundColor: siteConfig.colors.testimonials }}
-        >
-            <Container>
-                <div className="text-center mb-16">
-                    <h2
-                        className="text-3xl md:text-4xl font-bold mb-4"
-                        style={{ color:  siteConfig.colors.text  }}
-                    >
-                        {siteConfig.Testimonials.title}
-                    </h2>
-                    <p className="text-lg text-gray-600 max-w-2xl mx-auto" style={{ color:  siteConfig.colors.text  }}>
-                        {siteConfig.Testimonials.subtitle}
-                    </p>
+              {/* Author */}
+              <div className="flex items-center gap-4 pt-6 border-t border-gray-200">
+                {/* <Image
+                  src={testimonials[currentSlide].image}
+                  alt={testimonials[currentSlide].name}
+                  width={60}
+                  height={60}
+                  className="rounded-full"
+                /> */}
+                <div>
+                  <p className="font-bold text-gray-900">{testimonials[currentSlide].name}</p>
+                  <p className="text-gray-600">{testimonials[currentSlide].role}</p>
                 </div>
+              </div>
+            </div>
+          </div>
 
-                <div
-                    className="relative max-w-4xl mx-auto"
-                    onMouseEnter={handleMouseEnter}
-                    onMouseLeave={handleMouseLeave}
-                >
-                    {/* Container do Slide */}
-                    <div className="relative min-h-[450px] pb-8 overflow-hidden px-4 md:px-20">
-                        <AnimatePresence initial={false} custom={direction} mode="wait">
-                            <motion.div
-                                key={currentIndex}
-                                custom={direction}
-                                variants={slideVariants}
-                                initial="enter"
-                                animate="center"
-                                exit="exit"
-                                transition={{
-                                    x: { type: "spring", stiffness: 400, damping: 40 },
-                                    opacity: { duration: 0.15 }
-                                }}
-                                className="w-full"
-                            >
-                                {/* Wrapper com position relative para os botões */}
-                                <div className="relative bg-white p-8 md:p-12 rounded-2xl shadow-lg">
-                                    <Quote
-                                        className="w-12 h-12 mb-6"
-                                        style={{ color: siteConfig.colors.primary }}
-                                    />
-
-                                    <p className="text-gray-700 text-lg md:text-xl mb-8 italic leading-relaxed">
-                                        "{testimonials[currentIndex].content}"
-                                    </p>
-
-                                    <div className="flex items-center gap-2 mb-6">
-                                        {[...Array(testimonials[currentIndex].rating)].map((_, i) => (
-                                            <span key={i} className="text-yellow-400 text-2xl">★</span>
-                                        ))}
-                                    </div>
-
-                                    <div>
-                                        <div className="font-bold text-gray-900 text-xl">
-                                            {testimonials[currentIndex].name}
-                                        </div>
-                                        <div className="text-gray-600 mt-1">
-                                            {testimonials[currentIndex].role}
-                                        </div>
-                                    </div>
-
-                                    {/* Botões DENTRO do card para ficarem centralizados nele */}
-                                    <button
-                                        onClick={prevSlide}
-                                        className="absolute left-2 md:left-0 top-1/2 -translate-y-1/2 md:-translate-x-16 bg-white rounded-full p-2 md:p-3 shadow-lg hover:shadow-xl transition-all hover:scale-110 z-10"
-                                        style={{ color: siteConfig.colors.primary }}
-                                        aria-label="Anterior"
-                                    >
-                                        <ChevronLeft size={20} className="md:w-6 md:h-6" />
-                                    </button>
-
-                                    <button
-                                        onClick={nextSlide}
-                                        className="absolute right-2 md:right-0 top-1/2 -translate-y-1/2 md:translate-x-16 bg-white rounded-full p-2 md:p-3 shadow-lg hover:shadow-xl transition-all hover:scale-110 z-10"
-                                        style={{ color: siteConfig.colors.primary }}
-                                        aria-label="Próximo"
-                                    >
-                                        <ChevronRight size={20} className="md:w-6 md:h-6" />
-                                    </button>
-                                </div>
-                            </motion.div>
-                        </AnimatePresence>
-                    </div>
-
-                    {/* Indicadores permanecem fora */}
-                    <div className="flex justify-center gap-2 mt-8 pb-4">
-                        {testimonials.map((_, index) => (
-                            <button
-                                key={index}
-                                onClick={() => goToSlide(index)}
-                                className="w-3 h-3 rounded-full transition-all duration-300"
-                                style={{
-                                    backgroundColor: index === currentIndex
-                                        ? siteConfig.colors.primary
-                                        : '#D1D5DB',
-                                    transform: index === currentIndex ? 'scale(1.2)' : 'scale(1)'
-                                }}
-                                aria-label={`Ir para depoimento ${index + 1}`}
-                            />
-                        ))}
-                    </div>
-                </div>
-            </Container>
-        </section>
-    )
+          {/* Navigation */}
+          <div className="flex justify-center gap-4 mt-8">
+            <button
+              onClick={() => setCurrentSlide(prev => Math.max(0, prev - 1))}
+              className="w-12 h-12 rounded-full bg-white border-2 border-gray-200 hover:border-blue-600 flex items-center justify-center transition-colors"
+            >
+              <ChevronLeft className="w-6 h-6" />
+            </button>
+            <button
+              onClick={() => setCurrentSlide(prev => Math.min(testimonials.length - 1, prev + 1))}
+              className="w-12 h-12 rounded-full bg-white border-2 border-gray-200 hover:border-blue-600 flex items-center justify-center transition-colors"
+            >
+              <ChevronRight className="w-6 h-6" />
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  )
 }
